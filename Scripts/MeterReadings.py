@@ -1,6 +1,4 @@
 
-print("---------Asset Meter Details----------")
-
 import base64
 import requests
 import urllib3
@@ -26,12 +24,24 @@ def chart_info(metername):
 def clearlist():
     x.clear()
     y.clear()
-    
+
+hostname = input("Input Hostname...")
+objectstructure = input("Input Object Structure\n"
+    "(Example Hierarchy: \n" 
+    "       ASSET\n"
+    "       -ASSETMETER\n" \
+    "       --METERREADING\n" \
+    "       --MEASUREMENT\n")
+username = input("Input Username...")
+password = input("Input Password...")
+
+print("---------Asset Meter Details----------")
+
 while True:
     assetnum = input("Input Assetnum...")
-    url = "https://<hostname>/maximo/api/os/MYASSET"
-    username = "<username>"
-    password = "<password>"
+    if assetnum.lower() == "exit":
+        break
+    url = f"https://{hostname}/maximo/api/os/{objectstructure}"
     auth_token = base64.b64encode(f"{username}:{password}".encode()).decode("ascii")
     headers = {"Accept": "application/json", "maxauth": auth_token}
     params = {
